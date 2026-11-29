@@ -2,283 +2,483 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Portfólio de Erickson de Quadros - desenvolvedor back-end com foco em .NET, microsserviços e soluções em nuvem." />
   <title>Portfolio - Erickson de Quadros</title>
-<link rel="icon" type="image/svg+xml" href="/assets/githubcodespaces-original.svg" />
-  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="assets/githubcodespaces-original.svg" />
+
   <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #1d2233;
+      --muted: #5b6378;
+      --accent: #4f46e5;
+      --accent-soft: #eef0ff;
+      --border: #e2e5ee;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1220;
+        --surface: #181c2e;
+        --text: #e7e9f3;
+        --muted: #a3aac0;
+        --accent: #8b87ff;
+        --accent-soft: #23284a;
+        --border: #2a3050;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #fefefe;
-      margin: auto;
-      padding: 20px;
-      max-width: 960px;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
     }
-    h1, h2 {
-      color: #333;
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
     }
-    hr {
-      margin: 20px 0;
+
+    /* ---------- Top bar / language switch ---------- */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 44px;
     }
-    .tech-icons img {
-      margin: 5px;
+
+    .lang-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
     }
-    .projects ul {
-      list-style-type: none;
-      padding: 0;
+
+    .lang-switch button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .projects li {
-      background-color: #eaeaea;
-      margin: 8px 0;
-      padding: 10px;
-      border-radius: 6px;
+
+    .lang-switch button img {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      object-fit: cover;
     }
-    .social-links img {
-      margin-right: 10px;
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
     }
+
+    .lang-switch button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 32px;
+      margin-top: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
     .profile-pic {
-      width: 150px;
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
       border-radius: 50%;
-      display: block;
-      margin-bottom: 10px;
+      object-fit: cover;
+      border: 4px solid var(--accent-soft);
     }
-    #langSelector {
-    position: fixed;
-    top: 10px;
-    right: 10px;
-    background-color: #fefefe;
-    border: 1px solid #ccc;
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    z-index: 1000;
-  }
-  
-  #langSelector img.flag {
-    width: 20px;
-    height: 14px;
-    vertical-align: middle;
-    border-radius: 2px;
-  }
-  
-  #language {
-    display: none;
-  }
-  
-  #langList {
-    display: flex;
-    gap: 10px;
-  }
-  
-  #langList div {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    padding: 2px 5px;
-    border-radius: 4px;
-  }
-  
-  #langList div:hover {
-    background-color: #ddd;
-    transition: background-color 0.2s ease;
-  }
-  
-    
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .hero .tagline {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      margin-top: 24px;
+      padding: 28px 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      margin: 0 0 16px;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+    }
+
+    section p { margin: 0 0 14px; }
+    section p:last-child { margin-bottom: 0; }
+
+    strong { font-weight: 650; }
+
+    /* ---------- Tech grid ---------- */
+    .tech-icons {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 12px;
+    }
+
+    .tech-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 96px;
+      padding: 14px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tech-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .tech-item img {
+      height: 32px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* ---------- Projects ---------- */
+    .projects ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .projects li {
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+    }
+
+    .projects li strong {
+      display: block;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .projects li span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Social ---------- */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      border-radius: 6px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-links a:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    .social-links img {
+      display: block;
+      height: 28px;
+      width: auto;
+    }
+
+    .footer {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 16px 14px 48px; }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px;
+        gap: 18px;
+      }
+      section { padding: 22px 18px; }
+      .profile-pic { width: 112px; height: 112px; }
+      .social-links { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
   </style>
 </head>
 <body>
+  <main class="container">
 
+    <header class="topbar">
+      <nav class="lang-switch" aria-label="Language / Idioma">
+        <button type="button" data-lang-btn="en" aria-pressed="true">
+          <img src="https://flagcdn.com/us.svg" alt="" width="20" height="14" />
+          EN
+        </button>
+        <button type="button" data-lang-btn="pt" aria-pressed="false">
+          <img src="https://flagcdn.com/br.svg" alt="" width="20" height="14" />
+          PT
+        </button>
+      </nav>
+    </header>
 
-<div id="langSelector">
-  <div id="langList">
-    <div onclick="setLanguage('en')">
-      <img src="https://flagcdn.com/us.svg" class="flag" />
-      EN
-    </div>
-    <div onclick="setLanguage('pt')">
-      <img src="https://flagcdn.com/br.svg" class="flag" />
-      PT
-    </div>
-  </div>
-</div>
+    <!-- ############################  English content  ############################ -->
+    <div id="content-en" data-content="en">
+      <div class="hero">
+        <img src="https://github.com/Erickson-de-Quadros-s.png" alt="Erickson de Quadros" class="profile-pic" />
+        <div>
+          <h1>👋 Hello everyone! I'm Erickson de Quadros</h1>
+          <p class="tagline">Back-End Developer · .NET · Microservices · Cloud</p>
+        </div>
+      </div>
 
+      <section>
+        <h2>📚 About Me</h2>
+        <p>
+          I am passionate about technology and software development, focusing on scalable and performant Back-End solutions. Currently, I work on projects involving .NET, microservices architecture, messaging with RabbitMQ, and continuous integration.
+        </p>
+        <p>
+          I am looking for professional and personal growth — currently studying <strong>Cloud Software Architecture</strong> and improving my <strong>technical and conversational English</strong> to broaden my knowledge.
+        </p>
+        <p>
+          I consider myself collaborative, committed to quality deliveries, and someone who enjoys sharing knowledge and facing technical challenges that promote innovation and positive impact on projects.
+        </p>
+      </section>
 
-  <!-- #####                        English Content ####                        -->
-  <div id="content-en">
-    <img src="https://github.com/Erickson-de-Quadros-s.png" alt="Erickson de Quadros" class="profile-pic" />
-    <h1>👋 Hello everyone! I'm Erickson de Quadros</h1>
-    <hr />
-    <h2>📚 About Me</h2>
-    <p>
-      I am passionate about technology and software development, focusing on scalable and performant Back-End solutions. Currently, I work on projects involving .NET, microservices architecture, messaging with RabbitMQ, and continuous integration.
-    </p>
-    <p>
-      I am looking for professional and personal growth — currently studying <strong>Cloud Software Architecture</strong> and improving my <strong>technical and conversational English</strong> to broaden my knowledge.
-    </p>
-    <p>
-      I consider myself collaborative, committed to quality deliveries, and someone who enjoys sharing knowledge and facing technical challenges that promote innovation and positive impact on projects.
-    </p>
+      <section>
+        <h2>🧰 Technologies and Tools</h2>
+        <div class="tech-icons">
+          <div class="tech-item"><img alt="HTML" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" loading="lazy" /><span>HTML</span></div>
+          <div class="tech-item"><img alt="CSS" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" loading="lazy" /><span>CSS</span></div>
+          <div class="tech-item"><img alt="JavaScript" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg" loading="lazy" /><span>JavaScript</span></div>
+          <div class="tech-item"><img alt="TypeScript" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-plain.svg" loading="lazy" /><span>TypeScript</span></div>
+          <div class="tech-item"><img alt="C#" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" loading="lazy" /><span>C#</span></div>
+          <div class="tech-item"><img alt="GitLab" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/gitlab/gitlab-original-wordmark.svg" loading="lazy" /><span>GitLab</span></div>
+          <div class="tech-item"><img alt="RabbitMQ" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg" loading="lazy" /><span>RabbitMQ</span></div>
+          <div class="tech-item"><img alt="AWS" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original.svg" loading="lazy" /><span>AWS</span></div>
+          <div class="tech-item"><img alt="MongoDB" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" loading="lazy" /><span>MongoDB</span></div>
+          <div class="tech-item"><img alt="SQL Server" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain-wordmark.svg" loading="lazy" /><span>SQL Server</span></div>
+          <div class="tech-item"><img alt="Redis" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" loading="lazy" /><span>Redis</span></div>
+          <div class="tech-item"><img alt="Python" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" loading="lazy" /><span>Python</span></div>
+        </div>
+      </section>
 
-    <hr />
+      <section class="projects">
+        <h2>📂 Projects</h2>
+        <ul>
+          <li><strong>MicroServices-Restaurant</strong><span>Microservices architecture with .NET, RabbitMQ, Docker</span></li>
+          <li><strong>API-Login-Help-Chain</strong><span>NestJS API with JWT Authentication</span></li>
+          <li><strong>Lambda-Upload-S3</strong><span>AWS Lambda with S3 in Python</span></li>
+          <li><strong>ECommerceLambda</strong><span>Lambda API with SQS and S3</span></li>
+          <li><strong>ApproveOrderLambda</strong><span>AWS Lambda with SQS</span></li>
+          <li><strong>ProcessPaidOrder</strong><span>AWS Lambda with DynamoDB</span></li>
+          <li><strong>DevFreelaAPI-with-CQRS</strong><span>CQRS project</span></li>
+          <li><strong>CleanArchitecture-with-ASP.NET-Core</strong><span>Clean Architecture application</span></li>
+          <li><strong>HangFireProjectScheduler</strong><span>Project with HangFire scheduler</span></li>
+          <li><strong>DataAccess-with-Entity-Framework-Core</strong><span>EF Core project</span></li>
+          <li><strong>API-Library / API-Library-ORM</strong><span>REST API with ORM</span></li>
+        </ul>
+      </section>
 
-    <h2>🧰 Technologies and Tools</h2>
+      <section>
+        <h2>🌐 Social Networks</h2>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/erickson-de-quadros-cz/" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
+          </a>
+          <a href="https://www.facebook.com/erickson.dequadros" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook">
+          </a>
+          <a href="https://instagram.com/erickson.quadros" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram">
+          </a>
+        </div>
+      </section>
 
-    <div class="tech-icons">
-      <img alt="HTML" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg">
-      <img alt="CSS" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg">
-      <img alt="JavaScript" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg">
-      <img alt="TypeScript" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-plain.svg">
-      <img alt="C#" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg">
-      <img alt="GitLab" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/gitlab/gitlab-original-wordmark.svg">
-      <img alt="RabbitMQ" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg">
-      <img alt="AWS" height="30" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg">
-      <img alt="MongoDB" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg">
-      <img alt="SQL Server" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain-wordmark.svg">
-      <img alt="Redis" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg">
-      <img alt="Python" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg">
-    </div>
-
-    <hr />
-
-    <h2>📂 Projects</h2>
-
-    <div class="projects">
-      <ul>
-        <li><strong>MicroServices-Restaurant</strong> - Microservices architecture with .NET, RabbitMQ, Docker</li>
-        <li><strong>API-Login-Help-Chain</strong> - NestJS API with JWT Authentication</li>
-        <li><strong>Lambda-Upload-S3</strong> - AWS Lambda with S3 in Python</li>
-        <li><strong>ECommerceLambda</strong> - Lambda API with SQS and S3</li>
-        <li><strong>ApproveOrderLambda</strong> - AWS Lambda with SQS</li>
-        <li><strong>ProcessPaidOrder</strong> - AWS Lambda with DynamoDB</li>
-        <li><strong>DevFreelaAPI-with-CQRS</strong> - CQRS project</li>
-        <li><strong>CleanArchitecture-with-ASP.NET-Core</strong> - Clean Architecture application</li>
-        <li><strong>HangFireProjectScheduler</strong> - Project with HangFire scheduler</li>
-        <li><strong>DataAccess-with-Entity-Framework-Core</strong> - EF Core project</li>
-        <li><strong>API-Library / API-Library-ORM</strong> - REST API with ORM</li>
-      </ul>
-    </div>
-
-    <hr />
-
-    <h2>🌐 Social Networks</h2>
-    <div class="social-links">
-      <a href="https://www.linkedin.com/in/erickson-de-quadros-cz/" target="_blank">
-        <img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a>
-      <a href="https://www.facebook.com/erickson.dequadros" target="_blank">
-        <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook">
-      </a>
-      <a href="https://instagram.com/erickson.quadros" target="_blank">
-        <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram">
-      </a>
-    </div>
-
-    <br />
-    <img src="https://img.shields.io/github/repo-size/Erickson-de-quadros-s/erickson-de-quadros-s" alt="GitHub repo size" />
-  </div>
-
-  <!--       #####                       Portuguese Content              ####      -->
-  <div id="content-pt" style="display:none;">
-    <img src="https://github.com/Erickson-de-Quadros-s.png" alt="Erickson de Quadros" class="profile-pic" />
-    <h1>👋 Olá turma! Eu sou Erickson de Quadros</h1>
-    <hr />
-    <h2>📚 Sobre Mim</h2>
-    <p>
-      Sou apaixonado por tecnologia e desenvolvimento de software, com foco em soluções Back-End escaláveis e performáticas. Atualmente trabalho com projetos que envolvem .NET, arquitetura baseada em microsserviços, mensageria com RabbitMQ e integração contínua.
-    </p>
-    <p>
-      Estou em busca de evolução profissional e pessoal — atualmente estudando <strong>Arquitetura de Software em Cloud</strong> e aprimorando meu <strong>inglês técnico e conversacional</strong> para ampliar meus conhecimentos.
-    </p>
-    <p>
-      Me considero uma pessoa colaborativa, comprometida com entregas de qualidade, que gosta de compartilhar conhecimento e enfrentar desafios técnicos que promovam inovação e impacto positivo nos projetos.
-    </p>
-
-    <hr />
-
-    <h2>🧰 Tecnologias e Ferramentas</h2>
-
-    <div class="tech-icons">
-      <img alt="HTML" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg">
-      <img alt="CSS" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg">
-      <img alt="JavaScript" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg">
-      <img alt="TypeScript" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-plain.svg">
-      <img alt="C#" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg">
-      <img alt="GitLab" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/gitlab/gitlab-original-wordmark.svg">
-      <img alt="RabbitMQ" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg">
-      <img alt="AWS" height="30" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg">
-      <img alt="MongoDB" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg">
-      <img alt="SQL Server" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain-wordmark.svg">
-      <img alt="Redis" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg">
-      <img alt="Python" height="30" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg">
+      <footer class="footer">
+        <img src="https://img.shields.io/github/repo-size/Erickson-de-quadros-s/erickson-de-quadros-s" alt="GitHub repo size" />
+      </footer>
     </div>
 
-    <hr />
+    <!-- ############################  Portuguese content  ############################ -->
+    <div id="content-pt" data-content="pt" hidden>
+      <div class="hero">
+        <img src="https://github.com/Erickson-de-Quadros-s.png" alt="Erickson de Quadros" class="profile-pic" />
+        <div>
+          <h1>👋 Olá turma! Eu sou Erickson de Quadros</h1>
+          <p class="tagline">Desenvolvedor Back-End · .NET · Microsserviços · Cloud</p>
+        </div>
+      </div>
 
-    <h2>📂 Projetos</h2>
+      <section>
+        <h2>📚 Sobre Mim</h2>
+        <p>
+          Sou apaixonado por tecnologia e desenvolvimento de software, com foco em soluções Back-End escaláveis e performáticas. Atualmente trabalho com projetos que envolvem .NET, arquitetura baseada em microsserviços, mensageria com RabbitMQ e integração contínua.
+        </p>
+        <p>
+          Estou em busca de evolução profissional e pessoal — atualmente estudando <strong>Arquitetura de Software em Cloud</strong> e aprimorando meu <strong>inglês técnico e conversacional</strong> para ampliar meus conhecimentos.
+        </p>
+        <p>
+          Me considero uma pessoa colaborativa, comprometida com entregas de qualidade, que gosta de compartilhar conhecimento e enfrentar desafios técnicos que promovam inovação e impacto positivo nos projetos.
+        </p>
+      </section>
 
-    <div class="projects">
-      <ul>
-        <li><strong>MicroServices-Restaurant</strong> - Arquitetura de microsserviços com .NET, RabbitMQ, Docker</li>
-        <li><strong>API-Login-Help-Chain</strong> - API NestJS com autenticação JWT</li>
-        <li><strong>Lambda-Upload-S3</strong> - AWS Lambda com S3 em Python</li>
-        <li><strong>ECommerceLambda</strong> - API Lambda com SQS e S3</li>
-        <li><strong>ApproveOrderLambda</strong> - AWS Lambda com SQS</li>
-        <li><strong>ProcessPaidOrder</strong> - AWS Lambda com DynamoDB</li>
-        <li><strong>DevFreelaAPI-with-CQRS</strong> - Projeto CQRS</li>
-        <li><strong>CleanArchitecture-with-ASP.NET-Core</strong> - Aplicação Clean Architecture</li>
-        <li><strong>HangFireProjectScheduler</strong> - Projeto com agendamento HangFire</li>
-        <li><strong>DataAccess-with-Entity-Framework-Core</strong> - Projeto EF Core</li>
-        <li><strong>API-Library / API-Library-ORM</strong> - API REST com ORM</li>
-      </ul>
+      <section>
+        <h2>🧰 Tecnologias e Ferramentas</h2>
+        <div class="tech-icons">
+          <div class="tech-item"><img alt="HTML" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" loading="lazy" /><span>HTML</span></div>
+          <div class="tech-item"><img alt="CSS" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" loading="lazy" /><span>CSS</span></div>
+          <div class="tech-item"><img alt="JavaScript" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg" loading="lazy" /><span>JavaScript</span></div>
+          <div class="tech-item"><img alt="TypeScript" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-plain.svg" loading="lazy" /><span>TypeScript</span></div>
+          <div class="tech-item"><img alt="C#" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" loading="lazy" /><span>C#</span></div>
+          <div class="tech-item"><img alt="GitLab" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/gitlab/gitlab-original-wordmark.svg" loading="lazy" /><span>GitLab</span></div>
+          <div class="tech-item"><img alt="RabbitMQ" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg" loading="lazy" /><span>RabbitMQ</span></div>
+          <div class="tech-item"><img alt="AWS" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original.svg" loading="lazy" /><span>AWS</span></div>
+          <div class="tech-item"><img alt="MongoDB" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" loading="lazy" /><span>MongoDB</span></div>
+          <div class="tech-item"><img alt="SQL Server" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain-wordmark.svg" loading="lazy" /><span>SQL Server</span></div>
+          <div class="tech-item"><img alt="Redis" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" loading="lazy" /><span>Redis</span></div>
+          <div class="tech-item"><img alt="Python" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" loading="lazy" /><span>Python</span></div>
+        </div>
+      </section>
+
+      <section class="projects">
+        <h2>📂 Projetos</h2>
+        <ul>
+          <li><strong>MicroServices-Restaurant</strong><span>Arquitetura de microsserviços com .NET, RabbitMQ, Docker</span></li>
+          <li><strong>API-Login-Help-Chain</strong><span>API NestJS com autenticação JWT</span></li>
+          <li><strong>Lambda-Upload-S3</strong><span>AWS Lambda com S3 em Python</span></li>
+          <li><strong>ECommerceLambda</strong><span>API Lambda com SQS e S3</span></li>
+          <li><strong>ApproveOrderLambda</strong><span>AWS Lambda com SQS</span></li>
+          <li><strong>ProcessPaidOrder</strong><span>AWS Lambda com DynamoDB</span></li>
+          <li><strong>DevFreelaAPI-with-CQRS</strong><span>Projeto CQRS</span></li>
+          <li><strong>CleanArchitecture-with-ASP.NET-Core</strong><span>Aplicação Clean Architecture</span></li>
+          <li><strong>HangFireProjectScheduler</strong><span>Projeto com agendamento HangFire</span></li>
+          <li><strong>DataAccess-with-Entity-Framework-Core</strong><span>Projeto EF Core</span></li>
+          <li><strong>API-Library / API-Library-ORM</strong><span>API REST com ORM</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>🌐 Redes Sociais</h2>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/erickson-de-quadros-cz/" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
+          </a>
+          <a href="https://www.facebook.com/erickson.dequadros" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook">
+          </a>
+          <a href="https://instagram.com/erickson.quadros" target="_blank" rel="noopener noreferrer">
+            <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram">
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <img src="https://img.shields.io/github/repo-size/Erickson-de-quadros-s/erickson-de-quadros-s" alt="GitHub repo size" />
+      </footer>
     </div>
 
-    
-    <hr />
-
-    <h2>🌐 Redes Sociais</h2>
-    <div class="social-links">
-      <a href="https://www.linkedin.com/in/erickson-de-quadros-cz/" target="_blank">
-        <img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a>
-      <a href="https://www.facebook.com/erickson.dequadros" target="_blank">
-        <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook">
-      </a>
-      <a href="https://instagram.com/erickson.quadros" target="_blank">
-        <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram">
-      </a>
-    </div>
-
-    <br />
-    <img src="https://img.shields.io/github/repo-size/Erickson-de-quadros-s/erickson-de-quadros-s" alt="GitHub repo size" />
-  </div>
+  </main>
 
   <script>
+    const LANG_KEY = "portfolio-lang";
+
     function setLanguage(lang) {
-      const en = document.getElementById("content-en");
-      const pt = document.getElementById("content-pt");
-  
-      if (lang === "pt") {
-        en.style.display = "none";
-        pt.style.display = "block";
-      } else {
-        en.style.display = "block";
-        pt.style.display = "none";
-      }
+      const code = lang === "pt" ? "pt" : "en";
+      document.documentElement.lang = code === "pt" ? "pt-BR" : "en";
+
+      document.querySelectorAll("[data-content]").forEach((el) => {
+        el.hidden = el.dataset.content !== code;
+      });
+
+      document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.langBtn === code));
+      });
+
+      try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* storage unavailable */ }
     }
-  
-    document.addEventListener("DOMContentLoaded", function () {
-      setLanguage("en");
+
+    document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.langBtn));
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      let saved = null;
+      try { saved = localStorage.getItem(LANG_KEY); } catch (e) { /* storage unavailable */ }
+      setLanguage(saved || "en");
     });
   </script>
-  
-  
-  
-
 </body>
 </html>
-
